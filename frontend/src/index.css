@@ -1,0 +1,423 @@
+/* ==========================================================================
+   AI BUSINESS DECISION COPILOT — GLOBAL DESIGN SYSTEM & TOKENS
+   Professional Business Intelligence & Decision-Support Light Theme
+   ========================================================================== */
+
+:root {
+  /* Surface & Background Palette (Crisp Modern Light Theme) */
+  --bg-canvas: #f8fafc;        /* Main page canvas: clean, subtle off-white slate */
+  --bg-surface: #ffffff;       /* Sidebar, card surfaces, modal headers, pure white */
+  --bg-card: #ffffff;          /* Card containers, panels */
+  --bg-subtle: #f1f5f9;        /* Soft neutral fill for badges, tabs, table hover */
+  --bg-active: #e2e8f0;        /* Active pill / tab / button selection */
+  --bg-hover: #f1f5f9;         /* Hover state on items */
+
+  /* Border & Divider Palette */
+  --border-subtle: #e2e8f0;    /* Divider lines, subtle card edges */
+  --border-default: #cbd5e1;   /* Inputs, card borders, active edges */
+  --border-strong: #94a3b8;    /* High contrast lines, focus targets */
+  --border-focus: #2563eb;     /* Primary focus outline */
+
+  /* Text & Typography Palette */
+  --text-primary: #0f172a;     /* Deep slate for titles and primary numbers (crisp contrast) */
+  --text-secondary: #475569;   /* Subtitles, table labels, active secondary text */
+  --text-muted: #64748b;       /* Metadata, captions, column headers */
+  --text-inverse: #ffffff;     /* Text on dark buttons (e.g. primary button) */
+
+  /* Brand & Action Accents */
+  --accent-primary: #2563eb;   /* Enterprise blue */
+  --accent-primary-hover: #1d4ed8;
+  --accent-subtle: #eff6ff;    /* Soft blue tint for active sidebar item */
+  --accent-border: #bfdbfe;    /* Subtle blue border for active item */
+  --accent-text: #1d4ed8;      /* Blue text for highlights and links */
+
+  /* Semantic Feedback & Status States */
+  --color-success: #059669;
+  --color-success-text: #065f46;
+  --bg-success-subtle: #ecfdf5;
+  --border-success-subtle: #a7f3d0;
+
+  --color-warning: #d97706;
+  --color-warning-text: #92400e;
+  --bg-warning-subtle: #fffbeb;
+  --border-warning-subtle: #fde68a;
+
+  --color-danger: #dc2626;
+  --color-danger-text: #991b1b;
+  --bg-danger-subtle: #fef2f2;
+  --border-danger-subtle: #fecaca;
+
+  --color-info: #0284c7;
+  --color-info-text: #0369a1;
+  --bg-info-subtle: #f0f9ff;
+  --border-info-subtle: #bae6fd;
+
+  /* Chart Color Palette (Calibrated for Light Backgrounds) */
+  --chart-blue: #2563eb;
+  --chart-emerald: #059669;
+  --chart-amber: #d97706;
+  --chart-violet: #7c3aed;
+  --chart-cyan: #0891b2;
+  --chart-rose: #e11d48;
+  --chart-slate: #64748b;
+
+  /* Typography Specs */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Shadows (Light theme elevation) */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+
+  /* Sidebar */
+  --sidebar-width: 240px;
+}
+
+/* ==========================================================================
+   Base & Reset
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+  min-height: 100%;
+}
+
+/* App Master Layout */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.app-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  height: 100vh;
+  overflow-y: auto;
+  padding: 32px 40px 60px 40px;
+}
+
+@media (max-width: 820px) {
+  .app-main {
+    margin-left: 0;
+    padding: 68px 20px 40px 20px;
+  }
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* ==========================================================================
+   Typography Utilities
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin: 0;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.label-caps {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Card & Panel Containers
+   ========================================================================== */
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-body {
+  padding: 20px;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-sm);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border-default);
+}
+.btn-outline:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  background: var(--color-danger);
+  color: #ffffff;
+}
+.btn-danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.btn-danger-outline {
+  background: transparent;
+  color: var(--color-danger);
+  border-color: var(--border-danger-subtle);
+}
+.btn-danger-outline:hover:not(:disabled) {
+  background: var(--bg-danger-subtle);
+  border-color: var(--color-danger);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   Badges & Status Tags
+   ========================================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.badge-neutral {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.badge-info {
+  background: var(--bg-info-subtle);
+  color: var(--color-info-text);
+  border: 1px solid var(--border-info-subtle);
+}
+
+.badge-success {
+  background: var(--bg-success-subtle);
+  color: var(--color-success-text);
+  border: 1px solid var(--border-success-subtle);
+}
+
+.badge-warning {
+  background: var(--bg-warning-subtle);
+  color: var(--color-warning-text);
+  border: 1px solid var(--border-warning-subtle);
+}
+
+.badge-danger {
+  background: var(--bg-danger-subtle);
+  color: var(--color-danger-text);
+  border: 1px solid var(--border-danger-subtle);
+}
+
+/* ==========================================================================
+   Forms & Inputs
+   ========================================================================== */
+.input-text, .select-input {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--text-primary);
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.input-text:focus, .select-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px var(--accent-subtle);
+}
+
+.input-text::placeholder {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Data Tables
+   ========================================================================== */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.data-table th {
+  background: var(--bg-subtle);
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-default);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background: var(--bg-subtle);
+}
+
+.num-col {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
