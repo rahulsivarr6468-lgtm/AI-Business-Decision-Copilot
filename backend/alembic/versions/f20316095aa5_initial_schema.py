@@ -31,7 +31,7 @@ def upgrade() -> None:
         sa.Column('row_count', sa.Integer(), nullable=True, server_default='0'),
         sa.Column('min_date', sa.Date(), nullable=True),
         sa.Column('max_date', sa.Date(), nullable=True),
-        sa.Column('is_master', sa.Boolean(), nullable=True, server_default=sa.text('0')),
+        sa.Column('is_master', sa.Boolean(), nullable=True, server_default=sa.text('false')),
         sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=True),
         sa.Column('updated_at', sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=True),
     )
@@ -83,7 +83,7 @@ def upgrade() -> None:
         sa.Column('training_time_seconds', sa.Float(), nullable=True),
         sa.Column('features_used', sa.JSON(), nullable=True),
         sa.Column('metrics', sa.JSON(), nullable=True),
-        sa.Column('is_active', sa.Boolean(), nullable=True, server_default=sa.text('1')),
+        sa.Column('is_active', sa.Boolean(), nullable=True, server_default=sa.text('true')),
         sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=True),
     )
     op.create_index('ix_model_registry_id', 'model_registry', ['id'])

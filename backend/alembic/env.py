@@ -14,6 +14,7 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
+import os
 import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parents[1]))
@@ -21,9 +22,28 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))
 from app.core.config import settings
 from app.db.models import Base
 
+
+def _get_migration_url() -> str:
+    """Prefer DATABASE_URL_UNPOOLED for migrations when available, else app DATABASE_URL."""
+    unpooled = (
+        os.getenv("DATABASE_URL_UNPOOLED")
+        or getattr(settings, "DATABASE_URL_UNPOOLED", None)
+        or getattr(settings, "database_url_unpooled", None)
+    )
+    if unpooled:
+        url = unpooled
+        if url.startswith("postgres://"):
+            url = url.replace("postgres://", "postgresql+psycopg2://", 1)
+        elif url.startswith("postgresql://") and "+psycopg2" not in url:
+            url = url.replace("postgresql://", "postgresql+psycopg2://", 1)
+        return url
+    return settings.get_database_url()
+
+
 # add your model's MetaData object here
 target_metadata = Base.metadata
-config.set_main_option("sqlalchemy.url", settings.get_database_url())
+# Escape '%' for ConfigParser interpolation safety
+config.set_main_option("sqlalchemy.url", _get_migration_url().replace("%", "%%"))
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:

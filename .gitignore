@@ -75,3 +75,6 @@ backend/data/models/
 backend/data/raw/
 backend/data/processed/
 backend/test_bad.csv
+.neon
+
+temp_test_restock.py
